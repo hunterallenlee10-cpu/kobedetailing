@@ -4,8 +4,8 @@ Work one phase at a time. After each: `npm run check`, screenshots at 1440 and 3
 fix the three weakest things, tick the box, commit.
 
 ## Build order
-- [ ] Phase 1: scaffold, tokens, fonts, SVG crown, palette board (reviewed, then removed)
-- [ ] Phase 2: nav, footer, hero with the carpet signature, phone first
+- [x] Phase 1: scaffold, tokens, fonts, SVG crown, palette board (reviewed, then removed)
+- [x] Phase 2: nav, footer, hero with the carpet signature, phone first
 - [ ] Review 1: fresh reviewer scores the hero, one round of fixes
 - [ ] Phase 3: proof strip, "Point it out", "He signs his work"
 - [ ] Phase 4: drop-off, services, the work with lightbox, reel cards

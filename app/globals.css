@@ -1,26 +1,278 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Cream leather, black carpet. OKLCH is used, hex sits beside it for reference. */
+@theme static {
+  --color-*: initial;
+  --color-carpet: oklch(18.5% 0.008 67); /* #15120F dark background */
+  --color-carpet-raised: oklch(23.1% 0.011 61); /* #211C18 cards on dark */
+  --color-seam-dark: oklch(34.4% 0.019 64); /* #40372F borders on dark */
+  --color-leather: oklch(92.8% 0.02 77); /* #EFE6D9 light background */
+  --color-leather-raised: oklch(97.2% 0.013 82); /* #FAF5EC cards on light */
+  --color-seam-light: oklch(83.6% 0.033 76); /* #D6C7B2 borders on light */
+  --color-ink: oklch(20.9% 0.011 61); /* #1C1713 text on light and on gold */
+  --color-ink-muted: oklch(46.7% 0.027 65); /* #65574A secondary text on light */
+  --color-cream: oklch(95.5% 0.016 79); /* #F6EFE4 text on dark */
+  --color-cream-muted: oklch(74.8% 0.03 74); /* #B9AB99 secondary text on dark */
+  --color-crown: oklch(79.7% 0.111 80); /* #E2B565 accent */
+  --color-crown-hover: oklch(85.1% 0.107 82); /* #F0C87E */
+  --color-bronze: oklch(47.5% 0.084 70); /* #7A5320 links and accents on light */
+  --color-ok: oklch(47.6% 0.088 156); /* #2C6B47 */
+  --color-error: oklch(48.5% 0.156 31); /* #A5301F */
+  --color-ok-dark: oklch(76.6% 0.095 157); /* #7CC79B on dark */
+  --color-error-dark: oklch(74.8% 0.115 31); /* #F0917F on dark */
+
+  --font-display: var(--font-archivo), "Arial Black", sans-serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+
+  --text-label: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);
+  --text-label--line-height: 1.45;
+  --text-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.5vw, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-h2--line-height: 1.02;
+  --text-page: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  --text-page--line-height: 1;
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem);
+  --text-display--line-height: 0.98;
+
+  --radius-card: 14px;
+  --spacing-section: clamp(4.5rem, 2.6rem + 7vw, 8rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bar-h: 0px;
+    --nav-h: 68px;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    scroll-padding-bottom: calc(var(--bar-h) + 20px);
+    background: var(--color-carpet);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-crown));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (max-width: 1023px) {
+    :root {
+      --bar-h: 72px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Two grounds. Everything inside reads these variables. */
+  .on-dark {
+    --fg: var(--color-cream);
+    --fg-muted: var(--color-cream-muted);
+    --seam: var(--color-seam-dark);
+    --raised: var(--color-carpet-raised);
+    --focus: var(--color-crown);
+    --link: var(--color-crown);
+    background-color: var(--ground, var(--color-carpet));
+    color: var(--fg);
+  }
+  .on-leather {
+    --fg: var(--color-ink);
+    --fg-muted: var(--color-ink-muted);
+    --seam: var(--color-seam-light);
+    --raised: var(--color-leather-raised);
+    --focus: var(--color-ink);
+    --link: var(--color-bronze);
+    background-color: var(--ground, var(--color-leather));
+    color: var(--fg);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1312px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 0.4rem + 3.4vw, 3.5rem);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 780;
+    letter-spacing: -0.02em;
+  }
+  .muted {
+    color: var(--fg-muted);
+  }
+  .measure {
+    max-width: 66ch;
+  }
+
+  /* The double stitch: two dashed lines, 5px apart, 10px in from the edge. */
+  .stitched {
+    position: relative;
+    border-radius: var(--radius-card);
+    background-color: var(--raised);
+  }
+  .stitched::before,
+  .stitched::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px dashed var(--seam);
+    z-index: 1;
+  }
+  .stitched::before {
+    inset: 10px;
+    border-radius: 7px;
+  }
+  .stitched::after {
+    inset: 16px;
+    border-radius: 3px;
+  }
+  .stitch-line {
+    height: 7px;
+    background-image:
+      repeating-linear-gradient(90deg, var(--seam) 0 8px, transparent 8px 13px),
+      repeating-linear-gradient(90deg, var(--seam) 0 8px, transparent 8px 13px);
+    background-size:
+      100% 1px,
+      100% 1px;
+    background-position:
+      0 0,
+      0 100%;
+    background-repeat: no-repeat;
+  }
+  .stitch-line-v {
+    width: 7px;
+    background-image:
+      repeating-linear-gradient(180deg, var(--seam) 0 8px, transparent 8px 13px),
+      repeating-linear-gradient(180deg, var(--seam) 0 8px, transparent 8px 13px);
+    background-size:
+      1px 100%,
+      1px 100%;
+    background-position:
+      0 0,
+      100% 0;
+    background-repeat: no-repeat;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 120ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .on-dark .btn-primary,
+  .btn-gold {
+    background: var(--color-crown);
+    color: var(--color-ink);
+  }
+  .on-dark .btn-primary:hover,
+  .btn-gold:hover {
+    background: var(--color-crown-hover);
+  }
+  .on-dark .btn-primary .btn-crown {
+    display: none;
+  }
+  .on-leather .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .on-leather .btn-primary:hover {
+    background: oklch(29% 0.016 61);
+  }
+  .on-leather .btn-primary .btn-crown {
+    color: var(--color-crown);
+  }
+  .btn-outline {
+    border-color: color-mix(in oklab, var(--fg) 45%, transparent);
+    color: var(--fg);
+  }
+  .btn-outline:hover {
+    border-color: var(--fg);
+    background: color-mix(in oklab, var(--fg) 7%, transparent);
+  }
+
+  .link {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-thickness 120ms ease;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .carpet-ground {
+    background-image: url("/images/ui/carpet-dark.webp");
+    background-size: 340px 340px;
+  }
+
+  /* Quiet reveals. Content is fully visible wherever this is unsupported. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(22px);
+  }
 }

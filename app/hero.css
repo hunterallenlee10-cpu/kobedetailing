@@ -1,0 +1,44 @@
+/* Lamp light across the pile. The ground stays between #15120F and #26201B. */
+.hero-light {
+  background:
+    radial-gradient(80% 90% at 34% 26%, transparent 0%, transparent 34%, oklch(18.5% 0.008 67 / 0.5) 70%, oklch(18.5% 0.008 67 / 0.88) 100%),
+    linear-gradient(180deg, transparent 60%, oklch(18.5% 0.008 67 / 0.75) 100%);
+}
+.signature {
+  width: 106vw;
+  left: -5vw;
+  top: 6px;
+  rotate: -6deg;
+}
+.hero-photo {
+  aspect-ratio: 4 / 5;
+}
+.hero-photo img {
+  object-position: 20% 30%;
+}
+@media (min-width: 640px) {
+  .signature {
+    width: 88vw;
+    left: -2vw;
+  }
+}
+@media (min-width: 1024px) {
+  .signature {
+    width: min(60vw, 860px);
+    left: max(calc(50vw - 690px), -2vw);
+    top: 34px;
+  }
+  .hero-photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature image {
+    mask: none;
+  }
+}
