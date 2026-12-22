@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Hanken_Grotesk } from "next/font/google";
+import { preload } from "react-dom";
 import "./globals.css";
 import "./hero.css";
 import "./builder.css";
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#15120F", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Every page opens on the carpet, and the browser would otherwise only find it after the styles.
+  preload("/images/ui/carpet-dark.webp", { as: "image", fetchPriority: "high" });
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${hanken.variable}`}>
       <body>

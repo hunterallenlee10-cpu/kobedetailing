@@ -1,5 +1,5 @@
 // Every fact on the site comes from this file. Nothing here is invented.
-// Anything not yet confirmed by Kobe carries a DRAFT comment, and live builds stop on those.
+// Anything Kobe has not confirmed yet is marked in a comment beside it, and live builds stop on those.
 
 export const business = {
   name: "Kobe's Details",
