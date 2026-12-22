@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useBooking } from "@/components/site/booking";
 import { ReviewSource } from "@/components/ui/bits";
 import { business, reviews, services } from "@/lib/business";
+import { saveList } from "@/lib/draft";
 import { chips as allChips, pointById, points, serviceFor, type Side } from "@/lib/points";
 import { Stage } from "./stage";
 
@@ -64,6 +65,7 @@ export function PointItOut({ sides = ["inside", "outside"] }: { sides?: Side[] }
     const adding = !picked.includes(id);
     const next = adding ? [...picked, id] : picked.filter((p) => p !== id);
     setPicked(next);
+    saveList(sides, next, chips);
     if (adding) setSweep((s) => ({ id, key: (s?.key ?? 0) + 1 }));
     const point = pointById(id)!;
     const sum = serviceFor(next);
@@ -127,6 +129,16 @@ export function PointItOut({ sides = ["inside", "outside"] }: { sides?: Side[] }
           className="lg:sticky lg:top-[calc(var(--nav-h)+20px)] lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start"
         >
           <Stage side={side} picked={shown} sweep={sweep} onToggle={toggle} />
+          {/* On a phone the list sits below the screen, so the answer also shows right under the photo. */}
+          <p aria-hidden="true" className="flex min-h-9 items-end text-[1rem] leading-snug lg:hidden">
+            {shown.length && shownService ? (
+              <span>
+                <strong className="font-semibold text-crown">{shown.length} picked.</strong> Sounds like {services[shownService].word}.
+              </span>
+            ) : (
+              <span className="muted">Tap a dot to start your list.</span>
+            )}
+          </p>
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-2">
@@ -171,7 +183,9 @@ export function PointItOut({ sides = ["inside", "outside"] }: { sides?: Side[] }
                       aria-pressed={on}
                       onClick={() => {
                         touched.current = true;
-                        setChips(on ? chips.filter((x) => x !== c) : [...chips, c]);
+                        const next = on ? chips.filter((x) => x !== c) : [...chips, c];
+                        setChips(next);
+                        saveList(sides, picked, next);
                       }}
                       className={`min-h-11 rounded-full border px-4 text-[1rem] transition-colors ${on ? "border-cream bg-cream text-ink" : "border-seam-dark hover:border-cream-muted"}`}
                     >

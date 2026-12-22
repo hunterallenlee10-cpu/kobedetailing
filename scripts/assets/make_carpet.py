@@ -14,7 +14,7 @@ UI = ROOT / "public/images/ui"
 rng = np.random.default_rng(7)
 
 # 1. one clean quadrant of the mirrored tile, low light removed so only pile is left
-src = Image.open(ROOT / "public/images/raw/03-carpet-texture-tile.jpg").convert("L")
+src = Image.open(ROOT / "photos-raw/03-carpet-texture-tile.jpg").convert("L")
 quad = src.crop((18, 14, 440, 214))
 q = np.asarray(quad, float) - np.asarray(quad.filter(ImageFilter.GaussianBlur(14)), float)
 q /= q.std()

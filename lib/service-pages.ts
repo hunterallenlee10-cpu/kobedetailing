@@ -5,14 +5,22 @@ import type { Side } from "./points";
 import { exteriorQuestions, interiorQuestions, type Question } from "./questions";
 import type { RoutePath } from "./site";
 
-export type Figure = { photo: Photo; caption?: string };
+export type Figure = {
+  photo: Photo;
+  caption?: string;
+  /** a tighter crop: its shape, its focus, and how wide the uncropped photo is drawn behind it */
+  crop?: string;
+  focus?: string;
+  wide?: number;
+};
 export type ServicePageData = {
   path: RoutePath;
   id: ServiceId;
   crumb: string;
   h1: string;
   intro: string;
-  hero: { photo: Photo; aspect: string; focus?: string };
+  /** `sizes` is the drawn width of the whole photo, which is wider than the panel that crops it */
+  hero: { photo: Photo; sizes: string; phone: string; focus?: string };
   coversTitle: string;
   covers: { name: string; line: string }[];
   other: { href: RoutePath; lead: string; label: string };
@@ -38,7 +46,7 @@ export const interiorPage: ServicePageData = {
   crumb: "Interior detailing",
   h1: "Interior detailing in Lexington Park, MD",
   intro: "You sit in it every day. Drop it off with Kobe and get in like it is new again.",
-  hero: { photo: photos.tucsonSeat, aspect: "aspect-[4/5]" },
+  hero: { photo: photos.tucsonSeat, sizes: "(min-width: 1024px) 530px, (min-width: 580px) 540px, calc(100vw - 40px)", phone: "aspect-[4/5]", focus: "70% 60%" },
   coversTitle: "What an interior detail covers.",
   covers: [
     { name: "Interior vacuum", line: "Seats, mats and carpet." },
@@ -49,7 +57,7 @@ export const interiorPage: ServicePageData = {
   other: { href: "/exterior-detailing", lead: "Outside needs it too?", label: "See what an exterior detail covers" },
   feature: {
     title: "About the pet hair.",
-    body: "Two of his reviews are about exactly this. Say so when you book so Kobe can plan for it.",
+    body: "Two of his reviews mention pet hair. Say so when you book so Kobe can plan for it.",
     quotes: [reviews.juliet, reviews.jessica],
     prefill: { service: "interior", chips: ["Pet hair"] },
   },
@@ -69,12 +77,12 @@ export const exteriorPage: ServicePageData = {
   crumb: "Exterior detailing",
   h1: "Exterior detailing in Lexington Park, MD",
   intro: "Hand it over dirty. Get it back with clean paint, clean wheels and clear glass.",
-  hero: { photo: photos.volkswagen, aspect: "aspect-[1/1]" },
+  hero: { photo: photos.volkswagen, sizes: "(min-width: 1024px) 692px, (min-width: 580px) 540px, calc(100vw - 40px)", phone: "aspect-[5/4]", focus: "12% 78%" },
   coversTitle: "What an exterior detail covers.",
   covers: [
-    { name: "Exterior wash", line: "The paint, all the way around." },
-    { name: "Tire and rim cleaning", line: "Tires, rims and the brake dust that builds up on them." },
-    { name: "Window cleaning", line: "The glass, from the outside." },
+    { name: "Exterior wash", line: "For the paint." },
+    { name: "Tire and rim cleaning", line: "For brake dust and dirty tires." },
+    { name: "Window cleaning", line: "For the glass, from the outside." },
   ],
   other: { href: "/interior-detailing", lead: "Inside needs it too?", label: "See what an interior detail covers" },
   feature: {
@@ -85,7 +93,7 @@ export const exteriorPage: ServicePageData = {
     prefill: { service: "exterior", points: ["wheels"] },
   },
   figures: [
-    { photo: photos.bmwExterior, caption: "Gray BMW 330i" },
+    { photo: photos.bmwExterior, caption: "Gray BMW 330i, headlight", crop: "aspect-[4/5] max-w-[456px]", focus: "22% 100%", wide: 690 },
     { photo: photos.mazda, caption: "White Mazda, rear corner" },
   ],
   sides: ["outside"],

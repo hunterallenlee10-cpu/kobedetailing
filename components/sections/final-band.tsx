@@ -18,7 +18,7 @@ export function FinalBand({
       <div className="absolute inset-y-0 right-0 -z-10 w-full max-w-[1080px]">
         <Photo
           photo={photo}
-          sizes="(min-width: 1080px) 1080px, 100vw"
+          sizes="(min-width: 1080px) 1080px, (min-width: 700px) 100vw, 640px"
           className="size-full object-cover"
           style={{ objectPosition: focus }}
         />

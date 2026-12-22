@@ -30,7 +30,7 @@ export function CountyMap() {
         </span>
       </div>
       <figcaption className="mt-6">
-        <span className="block text-lead font-medium">Exact drop-off spot sent when your time is confirmed.</span>
+        <span className="block text-lead font-medium">{business.dropOffShort}</span>
         <span className="muted mt-1 block">By appointment in {business.place}.</span>
       </figcaption>
     </figure>

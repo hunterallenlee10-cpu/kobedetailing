@@ -2,14 +2,16 @@
 
 import { CalendarCheck, MessageSquare, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { tel } from "@/lib/business";
+import { pickedCount, subscribe } from "@/lib/draft";
 import { useBooking } from "./booking";
 import { TextLink } from "./text-link";
 
 /** Text, Call, Book. Waits until the hero buttons have scrolled away so the first screen stays clean. */
 export function MobileBar() {
   const { open, isOpen } = useBooking();
+  const picked = useSyncExternalStore(subscribe, pickedCount, () => 0);
   const pathname = usePathname();
   const [past, setPast] = useState(false);
   const [filling, setFilling] = useState(false);
@@ -47,8 +49,14 @@ export function MobileBar() {
         <a href={tel} className={item}>
           <Phone size={19} strokeWidth={1.75} aria-hidden="true" /> Call
         </a>
-        <button type="button" className={`${item} btn-gold flex-[1.25]`} onClick={() => open()}>
-          <CalendarCheck size={19} strokeWidth={1.75} aria-hidden="true" /> Book
+        <button type="button" className={`${item} btn-gold ${picked > 0 ? "flex-[1.7]" : "flex-[1.25]"} whitespace-nowrap`} onClick={() => open()}>
+          {picked > 0 ? (
+            `Send my list (${picked})`
+          ) : (
+            <>
+              <CalendarCheck size={19} strokeWidth={1.75} aria-hidden="true" /> Book
+            </>
+          )}
         </button>
       </div>
     </div>

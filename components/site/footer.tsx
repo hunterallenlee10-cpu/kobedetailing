@@ -20,7 +20,7 @@ const social = [
 ] as const;
 
 export function Footer() {
-  const item = "inline-flex min-h-11 items-center gap-3 whitespace-nowrap text-cream-muted transition-colors hover:text-cream";
+  const item = "inline-flex min-h-11 items-center gap-3 text-cream-muted min-[360px]:whitespace-nowrap transition-colors hover:text-cream";
   return (
     <footer className="on-dark pb-[calc(var(--bar-h)+env(safe-area-inset-bottom))]">
       <Stitch />

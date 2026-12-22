@@ -43,11 +43,14 @@ export function Services() {
         </h2>
         <div className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-12 lg:gap-6">
           <article className="stitched flex flex-col p-[26px] lg:col-span-5 lg:row-span-2">
-            <Photo
-              photo={photos.tucsonSeat}
-              sizes="(min-width: 1312px) 434px, (min-width: 1024px) 36vw, (min-width: 640px) 540px, calc(100vw - 92px)"
-              className="aspect-[10/11] w-full max-w-[540px] rounded-[6px] object-cover object-bottom"
-            />
+            {/* Close on the stitching. The whole seat is in the gallery below. */}
+            <div className="aspect-[10/11] w-full max-w-[540px] overflow-hidden rounded-[6px]">
+              <Photo
+                photo={photos.tucsonSeat}
+                sizes="(min-width: 1024px) 760px, (min-width: 640px) 920px, 145vw"
+                className="size-full origin-[100%_82%] scale-[1.7] object-cover object-bottom"
+              />
+            </div>
             <div className="mt-6 flex grow flex-col px-1 pb-1">
               <h3 className="display text-h3">{services.interior.name}</h3>
               <p className="muted mt-1">{starting}</p>
@@ -61,8 +64,8 @@ export function Services() {
           <article className="stitched grid gap-6 p-[26px] sm:grid-cols-[1fr_1.15fr] lg:col-span-7">
             <Photo
               photo={photos.mazda}
-              sizes="(min-width: 1312px) 286px, (min-width: 1024px) 24vw, (min-width: 640px) 42vw, calc(100vw - 92px)"
-              className="aspect-[4/3] size-full rounded-[6px] object-cover object-[50%_72%] sm:aspect-auto"
+              sizes="(min-width: 640px) 400px, calc(100vw - 92px)"
+              className="aspect-[4/3] size-full rounded-[6px] object-cover object-[100%_30%] sm:aspect-auto"
             />
             <div className="flex flex-col px-1 pb-1 sm:py-3">
               <h3 className="display text-h3">{services.exterior.name}</h3>

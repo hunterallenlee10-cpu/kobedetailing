@@ -31,7 +31,7 @@ export function Hero() {
           <div className="hero-photo relative mx-auto max-w-[620px] overflow-hidden rounded-t-card">
             <Photo
               photo={photos.bmwInterior}
-              sizes="(min-width: 1312px) 486px, (min-width: 1024px) 38vw, (min-width: 660px) 620px, calc(100vw - 40px)"
+              sizes="(min-width: 1024px) 610px, (min-width: 660px) 620px, calc(100vw - 40px)"
               preload
               fetchPriority="high"
               className="size-full object-cover"

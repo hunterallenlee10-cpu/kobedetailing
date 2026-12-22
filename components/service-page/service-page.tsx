@@ -17,11 +17,11 @@ export function ServicePage({ page }: { page: ServicePageData }) {
     <>
       <section aria-labelledby="page-title" className="on-dark carpet-ground relative isolate overflow-hidden">
         <div className="page-light absolute inset-0 -z-10" aria-hidden="true" />
-        <div className="wrap grid gap-10 pt-[calc(var(--nav-h)+20px)] pb-section lg:grid-cols-12 lg:items-end lg:gap-6 lg:pt-[calc(var(--nav-h)+48px)]">
-          <div className="lg:col-span-6 lg:self-stretch">
+        <div className="wrap grid gap-10 pt-3 lg:grid-cols-12 lg:gap-6 lg:pt-10">
+          <div className="lg:col-span-6">
             <div className="flex h-full flex-col">
               <Crumbs name={page.crumb} />
-              <div className="mt-6 lg:mt-auto lg:pt-12">
+              <div className="mt-4 lg:mt-auto lg:pt-16 lg:pb-16">
                 <h1 id="page-title" className="display text-page">
                   {page.h1}
                 </h1>
@@ -35,14 +35,19 @@ export function ServicePage({ page }: { page: ServicePageData }) {
               </div>
             </div>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <Photo
-              photo={page.hero.photo}
-              sizes="(min-width: 1312px) 486px, (min-width: 1024px) 38vw, (min-width: 600px) 540px, calc(100vw - 40px)"
-              preload
-              fetchPriority="high"
-              className={`w-full max-w-[540px] rounded-card object-cover ${page.hero.aspect}`}
-            />
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+            {/* Runs off the bottom edge like the home hero. The hairline keeps a dark car off a dark ground. */}
+            <div className="relative max-w-[540px] overflow-hidden rounded-t-card lg:h-[min(calc(100svh-var(--nav-h)-40px),660px)]">
+              <Photo
+                photo={page.hero.photo}
+                sizes={page.hero.sizes}
+                preload
+                fetchPriority="high"
+                className={`w-full object-cover ${page.hero.phone} lg:absolute lg:inset-0 lg:aspect-auto lg:h-full`}
+                style={{ objectPosition: page.hero.focus }}
+              />
+              <div className="absolute inset-0 rounded-t-card border border-b-0 border-cream/20" aria-hidden="true" />
+            </div>
           </div>
         </div>
       </section>
@@ -91,15 +96,16 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 function Figures({ figures }: { figures: Figure[] }) {
   // Widths follow each photo's own shape, so the row steps instead of lining up like a grid.
   const three = figures.length === 3;
-  const spans = three ? ["lg:col-span-4", "lg:col-span-3 lg:pt-28", "lg:col-span-5 lg:pt-10"] : ["lg:col-span-7", "lg:col-span-4 lg:col-start-9 lg:-mt-6"];
+  const spans = three ? ["lg:col-span-4", "lg:col-span-3 lg:pt-28", "lg:col-span-5 lg:pt-10"] : ["lg:col-span-5", "lg:col-span-4 lg:col-start-8 lg:pt-24"];
   return (
     <div className="wrap grid grid-cols-2 gap-x-3 gap-y-7 pb-section lg:grid-cols-12 lg:gap-6">
-      {figures.map(({ photo, caption }, i) => (
+      {figures.map(({ photo, caption, crop, focus, wide }, i) => (
         <figure key={photo.src.src} className={`reveal ${spans[i]} ${three ? (i === 2 ? "max-lg:col-span-2" : "") : i === 0 ? "max-lg:col-span-2" : "max-lg:col-span-2 max-lg:max-w-[70%]"}`}>
           <Photo
             photo={photo}
-            sizes={`(min-width: 1312px) ${[380, 280, 480][three ? i : 2]}px, (min-width: 1024px) 40vw, (min-width: 640px) 690px, 100vw`}
-            className={`w-full max-w-[690px] rounded-card object-cover ${three && i < 2 ? "max-lg:aspect-[4/5]" : ""}`}
+            sizes={`(min-width: 1312px) ${wide ?? [384, 284, 486][three ? i : 0]}px, (min-width: 1024px) ${wide ?? 440}px, (min-width: 640px) 690px, ${wide ? 160 : 100}vw`}
+            className={`w-full rounded-card object-cover ${crop ?? `max-w-[690px] ${three && i < 2 ? "max-lg:aspect-[4/5]" : ""}`}`}
+            style={{ objectPosition: focus }}
           />
           {caption && <figcaption className="muted mt-2 text-label">{caption}</figcaption>}
         </figure>

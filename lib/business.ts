@@ -29,6 +29,7 @@ export const business = {
     line: "Right now it is $125 flat for an interior, an exterior or a full detail.",
   },
   // DRAFT: confirm how he shares the drop-off spot
+  dropOffShort: "Exact drop-off spot sent when your time is confirmed.",
   dropOff: "You get the exact drop-off spot when your time is confirmed.",
   footerPlace: "Lexington Park, MD. Drop-off by appointment.",
   credit: "Built and operated by Lee Enterprises Unlimited.",

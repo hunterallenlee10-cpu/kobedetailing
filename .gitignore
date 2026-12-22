@@ -44,7 +44,7 @@ next-env.d.ts
 /BUILD-SPEC.md
 
 # untouched originals from Drive. only the finished files in public/images/photos ship
-/public/images/raw/
+/photos-raw/
 
 # local reports
 /.reports/

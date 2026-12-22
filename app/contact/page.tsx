@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageSquare, Phone } from "lucide-react";
+import { MessageSquare, Phone } from "lucide-react";
 import { Builder } from "@/components/detail-builder/builder";
 import { CountyMap } from "@/components/sections/county-map";
 import { Crumbs } from "@/components/site/crumbs";
@@ -12,7 +12,16 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("/contact");
 
 const tile =
-  "stitched flex min-h-[104px] w-full items-center gap-4 p-7 transition-colors hover:bg-seam-dark lg:min-h-[168px] lg:flex-col lg:items-start lg:justify-between lg:p-8";
+  "stitched flex h-full min-h-[92px] w-full flex-col items-center justify-center gap-2 px-2 py-5 text-center transition-colors hover:bg-seam-dark sm:min-h-[104px] sm:flex-row sm:justify-start sm:gap-5 sm:p-8 sm:text-left";
+
+function TileText({ name, detail }: { name: string; detail: React.ReactNode }) {
+  return (
+    <span>
+      <span className="block text-[1rem] leading-tight font-semibold sm:font-display sm:text-h3 sm:font-[780] sm:[font-stretch:125%]">{name}</span>
+      <span className="muted hidden sm:block">{detail}</span>
+    </span>
+  );
+}
 
 export default function Contact() {
   return (
@@ -20,58 +29,43 @@ export default function Contact() {
       <JsonLd path="/contact" />
       <section aria-labelledby="page-title" className="on-dark carpet-ground relative isolate">
         <div className="page-light absolute inset-0 -z-10" aria-hidden="true" />
-        <div className="wrap pt-[calc(var(--nav-h)+20px)] pb-section lg:pt-[calc(var(--nav-h)+48px)]">
+        <div className="wrap pt-3 pb-8 lg:pt-8 lg:pb-14">
           <Crumbs name="Contact" />
-          <h1 id="page-title" className="display mt-6 max-w-[17ch] text-page lg:mt-10">
+          <h1 id="page-title" className="display mt-3 max-w-[19ch] text-page lg:mt-6">
             Book car detailing in Lexington Park, MD
           </h1>
-          <p className="mt-5 max-w-[40ch] text-lead">
-            Text him, call him, or write your request below and send it as a text.
+          <p className="mt-4 max-w-[52ch] text-lead">
+            Text or call <span className="whitespace-nowrap">{business.phone.display}</span>, or write your request below and send it as a text.
           </p>
-          <ul data-hero-cta className="mt-9 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+          <ul data-hero-cta className="mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-1 sm:gap-4 lg:mt-9 lg:grid-cols-3 lg:gap-6">
             <li>
               <TextLink className={tile}>
-                <span className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-8">
-                  <MessageSquare size={26} strokeWidth={1.75} className="shrink-0 text-crown" aria-hidden="true" />
-                  <span>
-                    <span className="display block text-h3">Text Kobe</span>
-                    <span className="muted block">{business.phone.display}</span>
-                  </span>
+                <span className="contents sm:flex sm:items-center sm:gap-5">
+                  <MessageSquare size={26} strokeWidth={1.75} className="mx-auto mb-2 shrink-0 text-crown sm:m-0" aria-hidden="true" />
+                  <TileText name="Text" detail={business.phone.display} />
                 </span>
               </TextLink>
             </li>
             <li>
               <a href={tel} className={tile}>
-                <span className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-8">
-                  <Phone size={26} strokeWidth={1.75} className="shrink-0 text-crown" aria-hidden="true" />
-                  <span>
-                    <span className="display block text-h3">Call Kobe</span>
-                    <span className="muted block">{business.phone.display}</span>
-                  </span>
-                </span>
+                <Phone size={26} strokeWidth={1.75} className="shrink-0 text-crown" aria-hidden="true" />
+                <TileText name="Call" detail={business.phone.display} />
               </a>
             </li>
             <li>
               <a href={business.links.instagram} target="_blank" rel="noopener" className={tile}>
-                <span className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-8">
-                  <SocialIcon name="instagram" className="size-[26px] shrink-0 text-crown" />
-                  <span>
-                    <span className="display block text-h3">Instagram</span>
-                    <span className="muted flex items-center gap-1">
-                      @kobesdetailsmd <ArrowUpRight size={17} strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                  </span>
-                </span>
+                <SocialIcon name="instagram" className="size-[26px] shrink-0 text-crown" />
+                <TileText name="Instagram" detail="@kobesdetailsmd" />
               </a>
             </li>
           </ul>
-          <RatingLink className="mt-6" />
+          <RatingLink className="mt-3 lg:mt-5" />
         </div>
       </section>
 
       <Section tone="leather" label="where-title">
         <Stitch />
-        <div className="wrap grid gap-16 py-section lg:grid-cols-12 lg:gap-6">
+        <div className="wrap grid gap-16 pt-8 pb-section lg:grid-cols-12 lg:pt-20 lg:gap-6">
           <div className="lg:col-span-7">
             <div data-inline-builder className="stitched flex flex-col p-8 [--ground:var(--color-leather-raised)] sm:p-12">
               <Builder />

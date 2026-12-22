@@ -20,7 +20,7 @@ const shape: Record<number, string> = {
   3: "aspect-[4/5] lg:aspect-[3/4]",
   5: "aspect-[4/5] lg:aspect-square",
   2: "col-span-2 aspect-[3/2]",
-  6: "col-span-2 aspect-[21/20]",
+  6: "col-span-2 aspect-[21/20] max-w-[680px]",
 };
 const order = columns.flatMap((c) => c.items);
 

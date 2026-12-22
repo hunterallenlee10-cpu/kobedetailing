@@ -23,7 +23,7 @@ export function Work() {
                   <Image
                     src={r.photo.src}
                     alt={r.photo.alt}
-                    sizes="(min-width: 1312px) 282px, (min-width: 1024px) 23vw, 270px"
+                    sizes={`(min-width: 1312px) ${Math.round(r.wide * 282)}px, (min-width: 1024px) ${Math.round(r.wide * 23)}vw, ${Math.round(r.wide * 270)}px`}
                     className="aspect-[9/16] w-full object-cover"
                     style={{ objectPosition: r.focus }}
                   />

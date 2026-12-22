@@ -1,10 +1,10 @@
-// Turns the untouched Drive originals (public/images/raw, git-ignored) into the published set.
+// Turns the untouched Drive originals (photos-raw, git-ignored) into the published set.
 // Most are copied byte for byte. Four are cropped or masked so only the car shows.
 // Run: node scripts/prepare-photos.mjs
 import { copyFile, mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
-const RAW = "public/images/raw";
+const RAW = "photos-raw";
 const OUT = "public/images/photos";
 await mkdir(OUT, { recursive: true });
 

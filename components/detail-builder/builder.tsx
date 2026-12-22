@@ -5,25 +5,19 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Prefill } from "@/components/site/booking";
 import { TextLink } from "@/components/site/text-link";
 import { business, tel } from "@/lib/business";
+import { fitTo, getDraft, saveDraft } from "@/lib/draft";
 import { composeMessage, smsLink, type DetailRequest } from "@/lib/message";
-import { pointById, serviceFor } from "@/lib/points";
+import { serviceFor } from "@/lib/points";
 import { StepCar, StepName, StepWhen, type Errors } from "./steps";
 
-const blank: DetailRequest = { model: "", points: [], chips: [], name: "", note: "" };
-
-// Kept in memory only, so closing the panel by accident loses nothing.
-let saved: DetailRequest = blank;
-
+/** Picks up whatever was chosen before, then lets the button that was pressed have the last word. */
 function start(prefill: Prefill): DetailRequest {
-  const next = { ...saved };
-  if (prefill.points) next.points = prefill.points;
-  if (prefill.chips) next.chips = prefill.chips;
-  if (prefill.service) {
-    next.service = prefill.service;
-    const side = { interior: "inside", exterior: "outside", full: null }[prefill.service];
-    if (side) next.points = next.points.filter((id) => pointById(id)?.side === side);
-  }
-  return next;
+  const saved = getDraft();
+  return fitTo(prefill.service ?? saved.service, {
+    ...saved,
+    points: prefill.points ?? saved.points,
+    chips: prefill.chips ?? saved.chips,
+  });
 }
 
 const titles = ["What and which car?", "When works for you?", "Who is it from?"];
@@ -40,15 +34,16 @@ export function Builder({ prefill = {}, level = 2, onDone }: { prefill?: Prefill
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
+  useEffect(() => saveDraft(request), [request]);
   useEffect(() => {
     if (moved.current) heading.current?.focus();
   }, [step]);
 
   const set = (change: Partial<DetailRequest>) => {
-    const next = { ...request, ...change };
+    let next = { ...request, ...change };
+    if (change.service) next = fitTo(change.service, next);
     // Taking a tag off can turn a full detail back into an interior or an exterior.
     if (change.points && serviceFor(request.points) === request.service) next.service = serviceFor(next.points) ?? next.service;
-    saved = next;
     setRequest(next);
     setErrors({});
     setReady(null);

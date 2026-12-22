@@ -60,7 +60,7 @@ export const interiorQuestions: Question[] = [
 ];
 
 export const exteriorQuestions: Question[] = [
-  { q: "Are the wheels included?", a: "Yes. Tire and rim cleaning is part of every exterior detail." },
+  { q: "Are the wheels included?", a: "Yes. Tire and rim cleaning is part of the exterior detail." },
   {
     // DRAFT: confirm how he handles bad weather
     q: "What if it rains on my day?",
