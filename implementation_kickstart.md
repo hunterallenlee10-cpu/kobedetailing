@@ -10,9 +10,9 @@ fix the three weakest things, tick the box, commit.
 - [x] Phase 3: proof strip, "Point it out", "He signs his work"
 - [x] Phase 4: drop-off, services, the work with lightbox, reel cards
 - [x] Phase 5: reviews, story, questions, final band
-- [ ] Phase 6: Detail Builder, pre-fills, text body, mobile bar
-- [ ] Phase 7: service page template, both pages, then /contact
-- [ ] Phase 8: SEO, link preview image, favicon, 404, SEO-LAUNCH.md
+- [x] Phase 6: Detail Builder, pre-fills, text body, mobile bar
+- [x] Phase 7: service page template, both pages, then /contact
+- [x] Phase 8: SEO, link preview image, favicon, 404, SEO-LAUNCH.md
 - [ ] Phase 9: Lighthouse in both modes on a production build
 - [ ] Review 2: fresh reviewer plus fact audit, one round of fixes
 

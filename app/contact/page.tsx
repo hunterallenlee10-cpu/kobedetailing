@@ -18,14 +18,15 @@ export default function Contact() {
   return (
     <>
       <JsonLd path="/contact" />
-      <section aria-labelledby="page-title" className="on-dark carpet-ground relative">
+      <section aria-labelledby="page-title" className="on-dark carpet-ground relative isolate">
+        <div className="page-light absolute inset-0 -z-10" aria-hidden="true" />
         <div className="wrap pt-[calc(var(--nav-h)+20px)] pb-section lg:pt-[calc(var(--nav-h)+48px)]">
           <Crumbs name="Contact" />
           <h1 id="page-title" className="display mt-6 max-w-[17ch] text-page lg:mt-10">
             Book car detailing in Lexington Park, MD
           </h1>
           <p className="mt-5 max-w-[40ch] text-lead">
-            Text is the fastest way to reach Kobe. Tell him what you drive and what bugs you.
+            Text him, call him, or write your request below and send it as a text.
           </p>
           <ul data-hero-cta className="mt-9 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-6">
             <li>

@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "shots": "node scripts/shots.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "lh": "node scripts/lighthouse.mjs",
+    "schema": "node scripts/validate-schema.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

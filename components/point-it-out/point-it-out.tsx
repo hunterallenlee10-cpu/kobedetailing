@@ -52,7 +52,9 @@ export function PointItOut({ sides = ["inside", "outside"] }: { sides?: Side[] }
     };
   }, [sides]);
 
-  const service = serviceFor(picked);
+  // A service page shows one side only, so its service is known before anything is tapped.
+  const only = sides.length === 1 ? (sides[0] === "inside" ? "interior" : "exterior") : undefined;
+  const service = serviceFor(picked) ?? only;
   const shown = picked.length ? picked : demo ? [demo] : [];
   const shownService = serviceFor(shown);
 
@@ -157,7 +159,7 @@ export function PointItOut({ sides = ["inside", "outside"] }: { sides?: Side[] }
               </ul>
             )}
 
-            <fieldset className="mt-6">
+            {only !== "exterior" && <fieldset className="mt-6">
               <legend className="font-semibold">Anything in there?</legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {allChips.map((c) => {
@@ -178,10 +180,10 @@ export function PointItOut({ sides = ["inside", "outside"] }: { sides?: Side[] }
                   );
                 })}
               </div>
-            </fieldset>
+            </fieldset>}
 
             <p className="mt-6 text-lead leading-snug">
-              {shownService ? `Sounds like ${services[shownService].word}.` : "Interior, exterior or both."}{" "}
+              {shownService ? `Sounds like ${services[shownService].word}.` : only ? `${services[only].name}.` : "Interior, exterior or both."}{" "}
               <span className="block text-cream-muted">Starting at {business.startingPrice}.</span>
             </p>
             <button type="button" className="btn btn-primary mt-4 w-full" onClick={() => open({ service, points: picked, chips })}>

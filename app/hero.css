@@ -4,6 +4,12 @@
     radial-gradient(80% 90% at 34% 26%, transparent 0%, transparent 34%, oklch(18.5% 0.008 67 / 0.5) 70%, oklch(18.5% 0.008 67 / 0.88) 100%),
     linear-gradient(180deg, transparent 60%, oklch(18.5% 0.008 67 / 0.75) 100%);
 }
+/* Inner pages: one pool of light behind the heading, quiet everywhere else. */
+.page-light {
+  background:
+    radial-gradient(70% 90% at 22% 40%, oklch(18.5% 0.008 67 / 0.35) 0%, oklch(18.5% 0.008 67 / 0.8) 62%, oklch(18.5% 0.008 67 / 0.94) 100%),
+    linear-gradient(180deg, transparent 55%, oklch(18.5% 0.008 67 / 0.8) 100%);
+}
 .signature {
   width: 97vw;
   left: 0;

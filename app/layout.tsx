@@ -3,15 +3,25 @@ import { Archivo, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./hero.css";
 import "./builder.css";
+import { Analytics } from "@vercel/analytics/next";
 import { BookingProvider } from "@/components/site/booking";
 import { Footer } from "@/components/site/footer";
 import { MobileBar } from "@/components/site/mobile-bar";
 import { Nav } from "@/components/site/nav";
+import { business } from "@/lib/business";
+import { isLive, siteUrl } from "@/lib/site";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
-export const metadata: Metadata = { title: "Kobe's Details" };
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: business.name,
+  applicationName: business.name,
+  // Demo mode stays out of search. Each page repeats this with its own details.
+  robots: { index: isLive, follow: isLive },
+  formatDetection: { telephone: false },
+};
 export const viewport: Viewport = { themeColor: "#15120F", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,6 +39,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <MobileBar />
         </BookingProvider>
+        {/* The script only exists on Vercel, so it is left out everywhere else. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

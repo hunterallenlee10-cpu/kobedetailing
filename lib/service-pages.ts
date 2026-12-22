@@ -49,7 +49,7 @@ export const interiorPage: ServicePageData = {
   other: { href: "/exterior-detailing", lead: "Outside needs it too?", label: "See what an exterior detail covers" },
   feature: {
     title: "About the pet hair.",
-    body: "Say so when you book. Kobe plans for it, and nobody minds that you have a dog.",
+    body: "Two of his reviews are about exactly this. Say so when you book so Kobe can plan for it.",
     quotes: [reviews.juliet, reviews.jessica],
     prefill: { service: "interior", chips: ["Pet hair"] },
   },
@@ -79,7 +79,7 @@ export const exteriorPage: ServicePageData = {
   other: { href: "/interior-detailing", lead: "Inside needs it too?", label: "See what an interior detail covers" },
   feature: {
     title: "Look at the wheels first.",
-    body: "Brown dust on a rim comes off the brakes. If yours look like the small photo, point it out when you book. These are two different cars.",
+    body: "Brown dust on a rim comes off the brakes. If yours look like the small photo, point it out when you book. They are two different wheels.",
     big: { photo: photos.cleanWheel, caption: "Silver alloy wheel, clean" },
     small: { photo: photos.brakeDust, caption: "What brake dust looks like" },
     prefill: { service: "exterior", points: ["wheels"] },

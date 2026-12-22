@@ -15,12 +15,13 @@ export function ServicePage({ page }: { page: ServicePageData }) {
   const prefill = { service: page.id };
   return (
     <>
-      <section aria-labelledby="page-title" className="on-dark carpet-ground relative overflow-hidden">
+      <section aria-labelledby="page-title" className="on-dark carpet-ground relative isolate overflow-hidden">
+        <div className="page-light absolute inset-0 -z-10" aria-hidden="true" />
         <div className="wrap grid gap-10 pt-[calc(var(--nav-h)+20px)] pb-section lg:grid-cols-12 lg:items-end lg:gap-6 lg:pt-[calc(var(--nav-h)+48px)]">
           <div className="lg:col-span-6 lg:self-stretch">
             <div className="flex h-full flex-col">
               <Crumbs name={page.crumb} />
-              <div className="mt-8 lg:mt-auto">
+              <div className="mt-6 lg:mt-auto lg:pt-12">
                 <h1 id="page-title" className="display text-page">
                   {page.h1}
                 </h1>
@@ -90,7 +91,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 function Figures({ figures }: { figures: Figure[] }) {
   // Widths follow each photo's own shape, so the row steps instead of lining up like a grid.
   const three = figures.length === 3;
-  const spans = three ? ["lg:col-span-4", "lg:col-span-3 lg:pt-28", "lg:col-span-5 lg:pt-10"] : ["lg:col-span-7", "lg:col-span-4 lg:col-start-9 lg:-mt-24"];
+  const spans = three ? ["lg:col-span-4", "lg:col-span-3 lg:pt-28", "lg:col-span-5 lg:pt-10"] : ["lg:col-span-7", "lg:col-span-4 lg:col-start-9 lg:-mt-6"];
   return (
     <div className="wrap grid grid-cols-2 gap-x-3 gap-y-7 pb-section lg:grid-cols-12 lg:gap-6">
       {figures.map(({ photo, caption }, i) => (
