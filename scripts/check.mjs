@@ -107,7 +107,7 @@ test("every phone number matches lib/business.ts", each(({ $, copy }) => [
 ]));
 
 const forbidden = [
-  [/\b(?:\d{1,2}|teen|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)[ -]years?[ -]old\b|\bteen(?:ager|age)?\b|\byoung\b|\bhigh school\b/i, "age"],
+  [/\b[\w-]+[ -]years?[ -]old\b|\b(?:teen\w*|young|elderly|retired|student|school|college|birthday)\b/i, "age"],
   [/\b\d+ [A-Z]\w+ (?:St|Street|Rd|Road|Ave|Avenue|Ln|Lane|Dr|Drive|Ct|Court|Way|Cir|Circle)\b/, "street"],
   [/\bhis (?:house|home|garage|street|driveway)\b/i, "home"],
   [/\bmobile (?:car |auto )?(?:detail|service|wash)|\bwe come to you\b|\bcomes to you\b/i, "mobile service"],

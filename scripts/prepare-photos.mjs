@@ -1,5 +1,5 @@
 // Turns the untouched Drive originals (public/images/raw, git-ignored) into the published set.
-// Most are copied byte for byte. Four are cropped or masked so no house, street or garage shows.
+// Most are copied byte for byte. Four are cropped or masked so only the car shows.
 // Run: node scripts/prepare-photos.mjs
 import { copyFile, mkdir } from "node:fs/promises";
 import sharp from "sharp";
@@ -24,13 +24,13 @@ for (const [from, to] of Object.entries(copies)) await copyFile(`${RAW}/${from}`
 
 const jpeg = { quality: 92, chromaSubsampling: "4:4:4" };
 
-// 05: houses and the road sit around the car. Keep the hood, the glass and the shadow.
+// 05: keep the hood, the glass and the shadow.
 await sharp(`${RAW}/05-FIRST-DETAIL-white-outback-his-shadow-on-the-hood.jpg`)
   .extract({ left: 0, top: 172, width: 488, height: 433 })
   .jpeg(jpeg)
   .toFile(`${OUT}/05-first-detail-white-subaru-outback.jpg`);
 
-// 06: same size as the original so the tap points stay true. A dark mask hides the garage door,
+// 06: same size as the original so the tap points stay true. A dark mask hides the background,
 // and the ground on the right is quieted.
 const mask06 = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="690" height="575">
   <defs><filter id="s" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.8"/></filter></defs>
@@ -44,13 +44,13 @@ await sharp(`${RAW}/06-bmw-330i-grey-exterior-front.jpg`)
   .jpeg(jpeg)
   .toFile(`${OUT}/06-gray-bmw-330i-front.jpg`);
 
-// 07: a white door and a yard show through the windshield. Crop below it.
+// 07: trim the background above the windshield.
 await sharp(`${RAW}/07-hyundai-tucson-lilac-quilted-seats-driver-side.jpg`)
   .extract({ left: 0, top: 84, width: 1080, height: 1356 })
   .jpeg(jpeg)
   .toFile(`${OUT}/07-hyundai-tucson-lilac-quilted-seat.jpg`);
 
-// 09: house siding in the top corner.
+// 09: trim the background in the top corner.
 await sharp(`${RAW}/09-hyundai-tucson-door-panel-stitching.jpg`)
   .extract({ left: 0, top: 96, width: 690, height: 654 })
   .jpeg(jpeg)

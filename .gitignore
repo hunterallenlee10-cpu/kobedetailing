@@ -43,7 +43,7 @@ next-env.d.ts
 # the full brief holds private notes about the client, and this repository is public
 /BUILD-SPEC.md
 
-# untouched originals from Drive. some show houses or the street. only public/images/photos ships
+# untouched originals from Drive. only the finished files in public/images/photos ship
 /public/images/raw/
 
 # local reports
