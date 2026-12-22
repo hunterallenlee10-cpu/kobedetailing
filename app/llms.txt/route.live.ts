@@ -1,10 +1,9 @@
 import { business, services } from "@/lib/business";
 import { absolute, pages } from "@/lib/seo";
-import { isLive, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 
-/** Live mode only. A short Markdown guide to the site for AI assistants. */
+/** Live mode only. A short Markdown guide to the site for AI assistants. The `.live.ts` name keeps this file out of demo builds. See pageExtensions in next.config.ts. */
 export function GET() {
-  if (!isLive) return new Response("Not found", { status: 404 });
   const text = `# ${business.name}
 
 > ${pages["/"].description}

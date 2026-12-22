@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // route.live.ts files (the sitemap and llms.txt) only exist in a live build.
+  pageExtensions: live ? ["live.ts", "tsx", "ts"] : ["tsx", "ts"],
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75],

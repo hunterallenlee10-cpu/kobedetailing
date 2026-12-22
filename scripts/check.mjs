@@ -151,6 +151,10 @@ if (complete) {
   }));
 }
 
+test(`sitemap and llms.txt ${live ? "exist" : "do not exist"} in ${live ? "live" : "demo"} mode`, ["sitemap.xml", "llms.txt"]
+  .filter((f) => existsSync(join(APP, `${f}.body`)) !== Boolean(live))
+  .map((f) => `${f} is ${live ? "missing" : "in the build"}`));
+
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 test("no source file over 500 lines", ["app", "components", "lib", "scripts"].flatMap(walk)
   .filter((f) => /\.(tsx?|mjs|css|py)$/.test(f))
