@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A mouse and no touch screen: the place where a text link does nothing. */
+@custom-variant desk (@media (hover: hover) and (pointer: fine));
+
 /* Cream leather, black carpet. OKLCH is used, hex sits beside it for reference. */
 @theme static {
   --color-*: initial;
@@ -106,6 +109,10 @@
     --raised: var(--color-carpet-raised);
     --focus: var(--color-crown);
     --link: var(--color-crown);
+    --btn: var(--color-crown);
+    --btn-hover: var(--color-crown-hover);
+    --btn-fg: var(--color-ink);
+    --btn-crown: none;
     background-color: var(--ground, var(--color-carpet));
     color: var(--fg);
   }
@@ -116,6 +123,10 @@
     --raised: var(--color-leather-raised);
     --focus: var(--color-ink);
     --link: var(--color-bronze);
+    --btn: var(--color-ink);
+    --btn-hover: oklch(30% 0.016 61);
+    --btn-fg: var(--color-cream);
+    --btn-crown: block;
     background-color: var(--ground, var(--color-leather));
     color: var(--fg);
   }
@@ -210,27 +221,23 @@
   .btn:active {
     transform: translateY(1px) scale(0.99);
   }
-  .on-dark .btn-primary,
+  .btn-primary {
+    background: var(--btn);
+    color: var(--btn-fg);
+  }
+  .btn-primary:hover {
+    background: var(--btn-hover);
+  }
+  .btn-crown {
+    display: var(--btn-crown);
+    color: var(--color-crown);
+  }
   .btn-gold {
     background: var(--color-crown);
     color: var(--color-ink);
   }
-  .on-dark .btn-primary:hover,
   .btn-gold:hover {
     background: var(--color-crown-hover);
-  }
-  .on-dark .btn-primary .btn-crown {
-    display: none;
-  }
-  .on-leather .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-cream);
-  }
-  .on-leather .btn-primary:hover {
-    background: oklch(29% 0.016 61);
-  }
-  .on-leather .btn-primary .btn-crown {
-    color: var(--color-crown);
   }
   .btn-outline {
     border-color: color-mix(in oklab, var(--fg) 45%, transparent);
@@ -239,6 +246,59 @@
   .btn-outline:hover {
     border-color: var(--fg);
     background: color-mix(in oklab, var(--fg) 7%, transparent);
+  }
+
+  /* A tap choice: a real radio under a stitched label. */
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid color-mix(in oklab, var(--color-ink-muted) 55%, transparent);
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.25;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+  .choice:hover {
+    border-color: var(--color-ink);
+  }
+  .choice:has(:checked) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .choice:has(:focus-visible) {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .field {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid color-mix(in oklab, var(--color-ink-muted) 70%, transparent);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: max(1rem, 16px);
+  }
+  .field::placeholder {
+    color: var(--color-ink-muted);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-error);
   }
 
   .link {
@@ -258,6 +318,18 @@
     background-size: 340px 340px;
   }
 
+  /* Keeps the final headline readable and melts the photo into the carpet at its left edge. */
+  .final-fade {
+    background:
+      linear-gradient(0deg, var(--color-carpet) 0%, oklch(18.5% 0.008 67 / 0.62) 30%, oklch(18.5% 0.008 67 / 0) 72%),
+      linear-gradient(90deg, var(--color-carpet) 0%, oklch(18.5% 0.008 67 / 0.5) 26%, transparent 58%);
+  }
+  @media (max-width: 1023px) {
+    .final-fade {
+      background: linear-gradient(0deg, var(--color-carpet) 0%, oklch(18.5% 0.008 67 / 0.8) 48%, oklch(18.5% 0.008 67 / 0) 82%);
+    }
+  }
+
   /* Quiet reveals. Content is fully visible wherever this is unsupported. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -272,7 +344,6 @@
 
 @keyframes reveal {
   from {
-    opacity: 0.25;
-    transform: translateY(22px);
+    transform: translateY(32px);
   }
 }

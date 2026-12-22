@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./hero.css";
+import "./builder.css";
 import { BookingProvider } from "@/components/site/booking";
 import { Footer } from "@/components/site/footer";
 import { MobileBar } from "@/components/site/mobile-bar";

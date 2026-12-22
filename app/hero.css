@@ -5,10 +5,10 @@
     linear-gradient(180deg, transparent 60%, oklch(18.5% 0.008 67 / 0.75) 100%);
 }
 .signature {
-  width: 106vw;
-  left: -5vw;
-  top: 6px;
-  rotate: -6deg;
+  width: 97vw;
+  left: 0;
+  top: 0;
+  rotate: -5deg;
 }
 .hero-photo {
   aspect-ratio: 4 / 5;
@@ -18,15 +18,15 @@
 }
 @media (min-width: 640px) {
   .signature {
-    width: 88vw;
-    left: -2vw;
+    width: 80vw;
+    left: 2vw;
   }
 }
 @media (min-width: 1024px) {
   .signature {
-    width: min(60vw, 860px);
-    left: max(calc(50vw - 690px), -2vw);
-    top: 34px;
+    width: min(46vw, 640px);
+    left: max(calc(50vw - 560px), 7vw);
+    top: 30px;
   }
   .hero-photo {
     height: 100%;

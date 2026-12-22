@@ -17,7 +17,16 @@ const BuilderDialog = dynamic(loadBuilder, { ssr: false });
 /** Holds one Detail Builder for the whole site. Its code loads the first time someone reaches for it. */
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<{ key: number; prefill: Prefill } | null>(null);
-  const open = useCallback((prefill: Prefill = {}) => setSession({ key: Date.now(), prefill }), []);
+  const open = useCallback((prefill: Prefill = {}) => {
+    // The contact page already has the builder on it, so go there instead of opening a second one.
+    const inline = document.querySelector("[data-inline-builder]");
+    if (inline) {
+      inline.scrollIntoView();
+      inline.querySelector<HTMLElement>("[data-builder-title]")?.focus({ preventScroll: true });
+      return;
+    }
+    setSession({ key: Date.now(), prefill });
+  }, []);
   const value = useMemo(() => ({ open, isOpen: session !== null }), [open, session]);
   return (
     <BookingContext value={value}>

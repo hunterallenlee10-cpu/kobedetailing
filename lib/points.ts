@@ -1,4 +1,4 @@
-import type { ServiceId } from "./business";
+import type { ServiceId } from "./business.ts";
 
 export type Side = "inside" | "outside";
 export type Point = {

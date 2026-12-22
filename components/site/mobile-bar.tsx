@@ -12,16 +12,25 @@ export function MobileBar() {
   const { open, isOpen } = useBooking();
   const pathname = usePathname();
   const [past, setPast] = useState(false);
+  const [filling, setFilling] = useState(false);
 
   useEffect(() => {
     const target = document.querySelector("[data-hero-cta]");
     if (!target) return;
     const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting && e.boundingClientRect.top < 200));
     io.observe(target);
-    return () => io.disconnect();
+    // The builder on the contact page has its own buttons, so the bar steps aside while it is on screen.
+    const form = document.querySelector("[data-inline-builder]");
+    const near = new IntersectionObserver(([e]) => setFilling(e.isIntersecting), { rootMargin: "0px 0px -35% 0px" });
+    if (form) near.observe(form);
+    return () => {
+      io.disconnect();
+      near.disconnect();
+      setFilling(false);
+    };
   }, [pathname]);
 
-  const shown = past && !isOpen;
+  const shown = past && !isOpen && !filling;
   const item = "flex min-h-[56px] flex-1 items-center justify-center gap-2 rounded-[10px] text-[1rem] font-semibold";
   return (
     <div

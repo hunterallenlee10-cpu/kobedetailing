@@ -52,7 +52,9 @@ export function ReviewSource({ review, className = "" }: { review: Review; class
       rel="noopener"
       className={`muted inline-flex min-h-11 items-center text-[1rem] underline decoration-transparent underline-offset-4 hover:decoration-current ${className}`}
     >
-      {review.name}, Google review, {review.month}
+      <span>
+        {review.name}, Google review, <span className="whitespace-nowrap">{review.month}</span>
+      </span>
     </a>
   );
 }

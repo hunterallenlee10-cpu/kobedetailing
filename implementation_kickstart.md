@@ -6,10 +6,10 @@ fix the three weakest things, tick the box, commit.
 ## Build order
 - [x] Phase 1: scaffold, tokens, fonts, SVG crown, palette board (reviewed, then removed)
 - [x] Phase 2: nav, footer, hero with the carpet signature, phone first
-- [ ] Review 1: fresh reviewer scores the hero, one round of fixes
-- [ ] Phase 3: proof strip, "Point it out", "He signs his work"
-- [ ] Phase 4: drop-off, services, the work with lightbox, reel cards
-- [ ] Phase 5: reviews, story, questions, final band
+- [x] Review 1: fresh reviewer scores the hero, one round of fixes
+- [x] Phase 3: proof strip, "Point it out", "He signs his work"
+- [x] Phase 4: drop-off, services, the work with lightbox, reel cards
+- [x] Phase 5: reviews, story, questions, final band
 - [ ] Phase 6: Detail Builder, pre-fills, text body, mobile bar
 - [ ] Phase 7: service page template, both pages, then /contact
 - [ ] Phase 8: SEO, link preview image, favicon, 404, SEO-LAUNCH.md

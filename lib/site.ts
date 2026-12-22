@@ -14,3 +14,5 @@ export const routes = [
   { path: "/exterior-detailing", name: "Exterior detailing", updated: "2026-12-22" },
   { path: "/contact", name: "Contact", updated: "2026-12-22" },
 ] as const;
+
+export type RoutePath = (typeof routes)[number]["path"];

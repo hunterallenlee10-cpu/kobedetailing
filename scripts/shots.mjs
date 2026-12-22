@@ -18,7 +18,9 @@ await Promise.all(
       deviceScaleFactor: Number(process.env.DPR ?? 1),
       hasTouch: width < 1024,
       isMobile: width < 1024,
+      reducedMotion: process.env.FULL ? "reduce" : "no-preference",
     });
+    page.setDefaultTimeout(8000);
     for (const p of list) {
       await page.goto(base + p, { waitUntil: "load" });
       const name = `${p === "/" ? "home" : p.slice(1).replace(/\W+/g, "-")}-${width}`;

@@ -17,7 +17,7 @@ const stroke = {
 
 /**
  * "Kobe's", brushed into the hero carpet the way he really does it.
- * One hand-drawn path works as a mask over a darker, turned copy of the pile and is drawn once.
+ * One continuous hand-drawn path, lifts included, uncovers a darker copy of the pile and is drawn once.
  * With reduced motion or no script the finished signature is simply there (see hero.css).
  */
 export function CarpetSignature({ className = "" }: { className?: string }) {
@@ -36,24 +36,16 @@ export function CarpetSignature({ className = "" }: { className?: string }) {
     };
   }, []);
 
-  const drawn = state === "waiting" ? { pathLength: 0, opacity: 0 } : { pathLength: 1, opacity: 1 };
   return (
     <LazyMotion features={() => import("./motion-features").then((f) => f.default)} strict>
       <svg viewBox={`0 0 ${W} ${H}`} className={`signature ${className}`} aria-hidden="true" focusable="false">
         <mask id="brush" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
           <m.path
-            d={path.word}
+            d={path.reveal}
             {...stroke}
             initial={{ pathLength: 0, opacity: 0 }}
-            animate={drawn}
-            transition={{ pathLength: { duration: 1.2, ease: [0.5, 0.1, 0.4, 1] }, opacity: { duration: 0.01 } }}
-          />
-          <m.path
-            d={path.mark}
-            {...stroke}
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={drawn}
-            transition={{ pathLength: { delay: 1.22, duration: 0.18, ease: "easeOut" }, opacity: { delay: 1.22, duration: 0.01 } }}
+            animate={state === "waiting" ? { pathLength: 0, opacity: 0 } : { pathLength: 1, opacity: 1 }}
+            transition={{ pathLength: { duration: 1.4, ease: [0.45, 0.1, 0.45, 1] }, opacity: { duration: 0.01 } }}
             onAnimationComplete={() => state === "drawing" && setState("done")}
           />
         </mask>

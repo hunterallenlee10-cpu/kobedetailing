@@ -64,22 +64,25 @@ def sample(d):
 
 S = 4
 gy, gx = np.mgrid[0:H:S, 0:W:S].astype(float)
-
-
-def field(p):
+best, lat, along = np.full(gx.shape, 1e9), np.zeros(gx.shape), np.zeros(gx.shape)
+start = 0.0
+for stroke in spec["strokes"]:
+    p = sample(stroke)
     tan = np.gradient(p, axis=0)
-    tan /= np.linalg.norm(tan, axis=1, keepdims=True) + 1e-9
-    best, lat = np.full(gx.shape, 1e9), np.zeros(gx.shape)
-    for (px, py), (tx, ty) in zip(p, tan):
+    step = np.linalg.norm(tan, axis=1)
+    run = start + np.cumsum(step)
+    tan /= step[:, None] + 1e-9
+    for (px, py), (tx, ty), s in zip(p, tan, run):
         dx, dy = gx - px, gy - py
         d = np.hypot(dx, dy)
         m = d < best
-        best[m] = d[m]
+        best[m], along[m] = d[m], s
         lat[m] = (dx * ty - dy * tx)[m]
-    return best, lat
+    start = run[-1] + 400
 
 
-up = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize((W, H), Image.BICUBIC))
+def up(a):
+    return np.asarray(Image.fromarray(a.astype(np.float32)).resize((W, H), Image.BICUBIC))
 
 
 def smooth(n, r):
@@ -89,25 +92,28 @@ def smooth(n, r):
     return np.apply_along_axis(np.convolve, 1, n, k, "same")
 
 
-fields = [field(sample(spec["word"])), field(sample(spec["mark"]))]
-dist = np.minimum(up(fields[0][0]), up(fields[1][0]))
-lat = up(np.where(fields[0][0] < fields[1][0], fields[0][1], fields[1][1]))
+dist, lat, along = up(best), up(lat), up(along)
 turned = pile(W + (-W % 64), H + (-H % 64))[:H, :W][::-1, ::-1]
-wob = smooth(rng.standard_normal((H, W)), 16)
+wob = smooth(rng.standard_normal((H, W)), 14)
 wob /= wob.std()
 
+# bristles: noise stretched along the stroke, so the nap visibly lies the way the brush went
+hair = rng.standard_normal((160, 400))
+hair = (hair + np.roll(hair, 1, 1) + np.roll(hair, 2, 1)) / np.sqrt(3)
+bristle = hair[np.clip((lat / 2.6 + 80).astype(int), 0, 159), (along / 15).astype(int) % 400]
+
 half = spec["brush"] / 2
-edge = half + 5.5 * wob - dist + 5.0 * turned
-alpha = np.clip(edge / 17 + 0.42, 0, 1)
+edge = half + 4.5 * wob - dist + 4.0 * turned
+alpha = np.clip(edge / 9 + 0.45, 0, 1)
 alpha = alpha * alpha * (3 - 2 * alpha)
-bristle = 0.5 + 0.5 * np.sin(lat * 0.62 + 1.4 * wob)
-strength = 0.66 - 0.10 * bristle - 0.05 * np.clip(turned, -2, 2.6) + 0.10 * np.clip((dist - half * 0.55) / half, 0, 1)
-a = np.clip(alpha * strength, 0, 0.82)
+shade = np.clip(lat / half, -1, 1)  # one side of the stroke sits a little deeper
+strength = 0.62 + 0.085 * bristle - 0.035 * np.clip(turned, -2, 2.6) + 0.07 * shade
+a = np.clip(alpha * strength, 0, 0.86)
 rgba = np.zeros((H, W, 4), np.uint8)
 rgba[..., :3] = (10, 8, 6)
 rgba[..., 3] = (a * 255).astype(np.uint8)
 out = Image.fromarray(rgba).resize((1040, round(1040 * H / W)), Image.LANCZOS)
-out.save(UI / "signature.webp", quality=30, alpha_quality=30, method=6)
+out.save(UI / "signature.webp", quality=30, alpha_quality=34, method=6)
 
 for f in ("carpet-dark.webp", "signature.webp"):
     print(f, round((UI / f).stat().st_size / 1024, 1), "KB")
